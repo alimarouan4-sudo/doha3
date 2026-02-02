@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Note for Doha 💌</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --accent-red: #e63946;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Envelope Title */
+        .title {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* The Card Frame */
+        .card {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 400px;
+            height: 0; /* Starts closed */
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: height 1s cubic-bezier(0.68, -0.55, 0.27, 1.55), padding 0.5s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .card.open {
+            height: 80vh; /* Opens to 80% of screen height */
+            padding: 20px 10px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        h2 {
+            color: var(--accent-red);
+            font-size: 1.4rem;
+            margin: 10px 0;
+        }
+
+        .message {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            padding: 0 15px;
+            margin-bottom: 15px;
+        }
+
+        /* Image sizing to ensure "First Sight" visibility */
+        .photo-container {
+            flex-grow: 1; /* Takes up remaining space */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding-bottom: 15px;
+        }
+
+        .photo-container img {
+            max-width: 90%;
+            max-height: 100%; /* Important: prevents overflow/scrolling */
+            object-fit: contain;
+            border-radius: 15px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Buttons */
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-open { background: white; color: var(--accent-red); }
+        .btn-no { background: rgba(255,255,255,0.3); color: white; }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            bottom: -20px;
+            font-size: 20px;
+            animation: fly 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) translateX(0); opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="title" id="mainTitle">For Doha! ✨</div>
+
+    <div class="card" id="letterCard">
+        <div class="content">
+            <h2>helloo to the best Dohaaaaa ! ❤️</h2>
+            <p class="message">
+               I just wanted to send a little note to say… you’re amazing! Your smile can brighten anyone’s day, and your kindness makes the world feel warmer. You’re smart, funny, and zwina hhhhh wrak adref bnt 3reft . 😄💖 I hope this little message brings a big smile to your face today! ✨✨
+            </p>
+            
+            <div class="photo-container">
+                <img src="https://i.postimg.cc/sxfxK4zb/image1-1770054017508.png" alt="Doha">
+            </div>
+
+            <p class="message" style="font-size: 0.8rem; font-style: italic;">
+                to the princess DOHAAAAAAAA🥰
+            </p>
+        </div>
+    </div>
+
+    <div class="btn-container" id="controls">
+        <button class="btn btn-open" onclick="openLetter()">Open 💌</button>
+        <button class="btn btn-no" id="noBtn">No 🥺</button>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('letterCard').classList.add('open');
+            document.getElementById('controls').style.display = 'none';
+            document.getElementById('mainTitle').style.fontSize = '1.5rem';
+            
+            // Start heart animation
+            setInterval(createHeart, 300);
+        }
+
+        const noBtn = document.getElementById('noBtn');
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
